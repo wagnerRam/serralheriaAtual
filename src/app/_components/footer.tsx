@@ -40,7 +40,7 @@ export function Footer() {
               <FaWhatsapp className="text-red-600 text-xl mt-1" />
               <div className="text-white">
                 <p className="font-semibold">WhatsApp</p>
-                <p>(011) 95469-3683</p>
+                <a href="https://wa.me/5511954693683" target="_blank" rel="noreferrer" aria-label="Conversar pelo WhatsApp">(011) 95469-3683 — chamar no WhatsApp</a>
               </div>
             </div>
           </div>
