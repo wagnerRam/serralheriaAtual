@@ -5,68 +5,49 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
 
+import slide1 from "../../../public/1.jpg";
+import slide2 from "../../../public/2.jpg";
+import slide3 from "../../../public/3.jpg";
 
-import slide1 from "../../../public/1.jpg"
-import slide2 from "../../../public/2.jpg"
-import slide3 from "../../../public/3.jpg"
 export function Hero() {
-
     const settings = {
         dots: true,
-        speed:500,
+        speed: 600,
         slidesToShow: 1,
         slidesToScroll: 1,
         infinite: true,
         autoplay: true,
-        autoPlaySpeed: 1000,
-    }
-    
+        autoplaySpeed: 4500,
+        pauseOnHover: true,
+    };
+
     return (
-        <div className="mb-10 md:mb-20">
+        <section className="mb-10 md:mb-20">
             <Slider {...settings}>
-                <div className="relative">
-                    <Image 
-                    src={slide1}
-                    alt="Projeto de serralheria — portões e estruturas metálicas"
-                    width={1920}
-                    height={1180}
-                    style={{ width: '100%', height: 'auto' }}
-                    />
-                    <div className="absolute top-135 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <a href="#contato" className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
-                        Solicite um Orçamento
-                        </a>
+                {[slide1, slide2, slide3].map((slide, index) => (
+                    <div key={index}>
+                        <div className="relative">
+                            <Image
+                                src={slide}
+                                alt={`Projeto de serralheria e portão metálico ${index + 1}`}
+                                width={1920}
+                                height={1080}
+                                priority={index === 0}
+                                className="h-[420px] w-full object-cover md:h-[620px]"
+                                sizes="100vw"
+                            />
+                            <div className="absolute inset-0 flex items-end justify-center bg-black/25 pb-12 md:pb-16">
+                                <a
+                                    href="#contato"
+                                    className="inline-flex items-center justify-center rounded-md border border-white bg-red-700 px-7 py-3.5 text-center font-semibold text-white shadow-lg transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                                >
+                                    Solicite um Orçamento
+                                </a>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div className="relative">
-                    <Image 
-                    src={slide2}
-                    alt="Serviços de serralheria e fabricação em metal"
-                    width={1920}
-                    height={1080}
-                    style={{ width: '100%', height: 'auto' }}
-                    />
-                    <div className="absolute top-135 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <a href="#contato" className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
-                        Solicite um Orçamento
-                        </a>
-                    </div>
-                </div>
-                <div className="relative">
-                    <Image 
-                    src={slide3}
-                    alt="Soluções em estruturas metálicas sob medida"
-                    width={1920}
-                    height={1080}
-                    style={{ width: '100%', height: 'auto' }}
-                    />
-                    <div className="absolute top-135 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <a href="#contato" className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
-                        Solicite um Orçamento
-                        </a>
-                    </div>
-                </div>
+                ))}
             </Slider>
-        </div>
-    )
+        </section>
+    );
 }
