@@ -36,14 +36,7 @@ export function Hero() {
                                 className="h-[420px] w-full object-cover md:h-[620px]"
                                 sizes="100vw"
                             />
-                            <div className="absolute inset-0 flex items-end justify-center bg-black/25 pb-12 md:pb-16">
-                                <a
-                                    href="#contato"
-                                    className="inline-flex items-center justify-center rounded-md border border-white bg-red-700 px-7 py-3.5 text-center font-semibold text-white shadow-lg transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                                >
-                                    Solicite um Orçamento
-                                </a>
-                            </div>
+                            <div className="absolute inset-0 bg-black/25" aria-hidden="true" />
                         </div>
                     </div>
                 ))}
