@@ -40,7 +40,7 @@ export function Footer() {
               <FaWhatsapp className="text-red-600 text-xl mt-1" />
               <div className="text-white">
                 <p className="font-semibold">WhatsApp</p>
-                <p>(011) 94029-7369</p>
+                <p>(011) 95469-3683</p>
               </div>
             </div>
           </div>
