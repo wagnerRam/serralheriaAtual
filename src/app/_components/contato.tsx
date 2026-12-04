@@ -24,59 +24,6 @@ function ContatoComponent() {
   }, [searchParams]);
 
 
-
-  //   const handleSubmit = async (e: React.FormEvent) => {
-  //     e.preventDefault();
-  //     setStatus("Redirecionando para o WhatsApp...");
-
-  //     try {
-  //       await fetch("/api/contato", {
-  //         method: "POST",
-  //         headers: {
-  //           "Content-Type": "application/json",
-  //         },
-  //         body: JSON.stringify({ nome, telefone, email, mensagem, interesse }),
-  //       });
-  //     } catch (err) {
-  //       console.error("Falha ao salvar o contato, mas continuando para o WhatsApp:", err);
-  //     }
-
-  //     const telefoneDestino = "5511954693683";
-  //     let mensagemFormatada = `Olá! Gostaria de fazer um orçamento.
-
-  // *Nome:* ${nome}
-  // *Telefone:* ${telefone}
-  // *Email:* ${email}`;
-
-  //     if (interesse) {
-  //       mensagemFormatada += `
-
-  // *Tenho interesse em:* ${interesse}`;
-  //     }
-
-  //     mensagemFormatada += `
-
-  // *Mensagem:*
-  // ${mensagem}`;
-
-  //     const url = `https://wa.me/${telefoneDestino}?text=${encodeURIComponent(
-  //       mensagemFormatada
-  //     )}`;
-
-  //     window.open(url, "_blank");
-
-  //     setNome("");
-  //     setTelefone("");
-  //     setEmail("");
-  //     setMensagem("");
-  //     setInteresse(""); // Limpa o interesse após o envio
-  //     setStatus(
-      solicitacaoSalva
-        ? "Solicitação registrada! Abra o WhatsApp para concluir o envio."
-        : "O WhatsApp foi aberto, mas não conseguimos registrar sua solicitação. Tente novamente mais tarde."
-    );
-  //   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
