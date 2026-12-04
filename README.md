@@ -1,50 +1,90 @@
-# Serralheria Atual - Painel Admin
+# Serralheria Atual — Site institucional e solicitação de orçamentos
 
-Este é um sistema de gerenciamento para a **Serralheria Atual**, desenvolvido em **Next.js + TypeScript**.  
-O projeto tem como objetivo centralizar e facilitar a gestão de orçamentos e clientes através de um **painel administrativo moderno**.
+Projeto web desenvolvido para a **Serralheria Atual**, empresa do segmento de serralheria localizada em São Paulo. A aplicação apresenta os serviços da empresa e oferece um caminho direto para que clientes interessados solicitem orçamentos.
 
----
+## Visão geral
 
-## Tecnologias Utilizadas
-- [Next.js](https://nextjs.org/) (React Framework)
-- [TypeScript](https://www.typescriptlang.org/)
-- [TailwindCSS](https://tailwindcss.com/) (estilização)
-- [Shadcn/UI](https://ui.shadcn.com/) (componentes prontos)
-- [Lucide Icons](https://lucide.dev/) (ícones)
-- [PostCSS](https://postcss.org/)
+O site foi organizado como uma página institucional com navegação por seções:
 
----
+- **Apresentação:** carrossel de imagens para destacar o trabalho da empresa.
+- **Quem somos:** história e apresentação da Serralheria Atual.
+- **Galeria de projetos:** exposição de produtos e serviços, como portões, estruturas de aço, escadas metálicas e mezaninos.
+- **Solicitação de orçamento:** formulário com validação dos dados e seleção do item de interesse.
+- **Contato:** informações de contato e mapa incorporado.
 
-## Pré-requisitos
+## Funcionalidades implementadas
 
-Antes de rodar o projeto, você precisa ter instalado:
-- [Node.js](https://nodejs.org/) (versão 18 ou superior recomendada)
-- [npm](https://www.npmjs.com/) ou [yarn](https://yarnpkg.com/)
+- Navegação entre as seções da página.
+- Carrossel de imagens na área inicial.
+- Galeria com seleção do serviço de interesse.
+- Preenchimento do interesse no fluxo de orçamento por parâmetro de URL.
+- Validação de nome, e-mail, telefone e mensagem.
+- Redirecionamento para o WhatsApp com uma mensagem preenchida a partir dos dados do formulário.
+- Rota de API para registrar os contatos recebidos em um arquivo JSON no ambiente da aplicação.
 
----
+> **Observação técnica:** o registro atual utiliza o arquivo local `data.json`. Em ambientes de hospedagem com sistema de arquivos efêmero ou serverless, essa persistência não deve ser considerada um banco de dados permanente. Para produção, é recomendável integrar um banco de dados ou serviço de armazenamento persistente.
 
-## Como Rodar o Projeto Localmente
+## Tecnologias
 
-1. Clone este repositório:
-   ```bash
-   git clone https://github.com/wagnerRam/serralheriaAtual.git
+- Next.js 15
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- React Slick e Slick Carousel
+- React Icons
+- Zod
+- Node.js
 
-2. Acesse a pasta do projeto:
-   ```bash
-   cd serralheriaAtual
+## Estrutura principal
 
-3. Instale as Dependências:
-   ```bash
-   npm install
+```text
+src/
+└── app/
+    ├── _components/
+    │   ├── navbar.tsx
+    │   ├── hero.tsx
+    │   ├── sobre.tsx
+    │   ├── categorias.tsx
+    │   ├── contato.tsx
+    │   └── footer.tsx
+    ├── api/
+    │   └── contato/
+    │       └── route.ts
+    ├── layout.tsx
+    └── page.tsx
+public/
+└── imagens utilizadas no site
+```
 
-4. Inicie o servidor de desenvolvimento:
-   ```bash
-   npm run dev
+## Executar localmente
 
-5. Abra no navegador http://localhost:3000
-   ```bash
-   http://localhost:3000
+### Pré-requisitos
 
+- Node.js
+- npm
 
+### Instalação
 
+```bash
+git clone https://github.com/wagnerRam/serralheriaAtual.git
+cd serralheriaAtual
+npm install
+npm run dev
+```
 
+Acesse [http://localhost:3000](http://localhost:3000).
+
+### Outros comandos
+
+```bash
+npm run build
+npm run start
+```
+
+## Objetivo do projeto
+
+Este projeto demonstra a aplicação de desenvolvimento web na construção de uma presença digital para um negócio real, com foco em apresentação de serviços, experiência de navegação e geração de contatos comerciais.
+
+## Repositório
+
+Código-fonte: [github.com/wagnerRam/serralheriaAtual](https://github.com/wagnerRam/serralheriaAtual)
