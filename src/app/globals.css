@@ -252,13 +252,18 @@
   --sa-muted: #686868;
 }
 
-html { scroll-behavior: smooth; }
 body {
   background: var(--sa-paper);
   color: var(--sa-ink);
   font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 ::selection { background: var(--sa-red); color: #fff; }
+
+/* Navegação por âncoras: reserva o espaço ocupado pelo cabeçalho sticky */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
 
 .container_nav {
   position: sticky;
@@ -356,7 +361,6 @@ body {
 .slick-dots li.slick-active button:before { color: #fff; opacity: 1; }
 
 #sobre {
-  scroll-margin-top: 100px;
   overflow: hidden;
   border-radius: 14px;
   box-shadow: 0 18px 50px rgba(0,0,0,.09);
@@ -367,7 +371,6 @@ body {
 #sobre a { border-radius: 7px; background: var(--sa-red); padding: 12px 22px; font-weight: 700; }
 #sobre a:hover { background: var(--sa-red-dark); }
 
-#galeria { scroll-margin-top: 100px; }
 #galeria > h2 {
   position: relative;
   margin-bottom: 42px;
@@ -406,7 +409,6 @@ body {
 #galeria article button:hover { background: var(--sa-red-dark); }
 
 #contato {
-  scroll-margin-top: 100px;
   margin-top: 20px;
   padding: clamp(42px, 7vw, 88px) max(20px, calc((100vw - 1200px)/2));
   background: #ececea;
@@ -483,6 +485,7 @@ footer.bg-zinc-900 a { transition: color .2s ease; }
   #sobre { margin-left: 16px; margin-right: 16px; }
 }
 @media (max-width: 640px) {
+  html { scroll-padding-top: 74px; }
   .container_nav { padding: 12px 18px; }
   .logo img { height: 42px; }
   .slick-slide img { height: 390px !important; object-position: center; }
@@ -540,4 +543,35 @@ footer.bg-zinc-900 a { transition: color .2s ease; }
 }
 @media (min-width: 1060px) {
   .nav_links { display: flex; }
+}
+
+/* Correção definitiva do posicionamento das âncoras */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+
+#inicio,
+#sobre,
+#galeria,
+#contato {
+  scroll-margin-top: 82px;
+}
+
+/* Reduz o espaço vazio antes do conteúdo de contato */
+#contato {
+  padding-top: 28px;
+}
+
+@media (max-width: 1059px) {
+  #inicio,
+  #sobre,
+  #galeria,
+  #contato {
+    scroll-margin-top: 74px;
+  }
+
+  #contato {
+    padding-top: 28px;
+  }
 }

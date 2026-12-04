@@ -16,6 +16,7 @@ export function Navbar() {
       </a>
 
       <nav
+        id="menu-principal"
         className={`nav_links ${menuOpen ? "open" : ""} text-white`}
         aria-label="Navegação principal"
       >

@@ -1,13 +1,10 @@
+
 'use client'
 
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
-
-import slide1 from "../../../public/1.jpg";
-import slide2 from "../../../public/2.jpg";
-import slide3 from "../../../public/3.jpg";
 
 export function Hero() {
     const settings = {
@@ -21,11 +18,13 @@ export function Hero() {
         pauseOnHover: true,
     };
 
+    const slides = ["/1.png", "/2.png", "/3.png"];
+
     return (
-        <section className="mb-10 md:mb-20">
+        <section id="inicio" className="mb-10 md:mb-20">
             <Slider {...settings}>
-                {[slide1, slide2, slide3].map((slide, index) => (
-                    <div key={index}>
+                {slides.map((slide, index) => (
+                    <div key={slide}>
                         <div className="relative">
                             <Image
                                 src={slide}

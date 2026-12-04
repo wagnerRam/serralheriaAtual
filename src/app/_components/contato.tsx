@@ -172,20 +172,24 @@ ${mensagemLimpa}`;
 
 
   return (
-    <section className="bg-white text-gray-800 py-10 md:py-16 px-4" id="contato">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-16">
-        <div className="w-full lg:w-1/2">
+    <section
+      id="contato"
+      className="scroll-mt-24 bg-white text-gray-800 py-10 md:py-12 px-4"
+    >
+      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-stretch justify-between gap-10 lg:gap-16">
+
+        <div className="relative w-full lg:w-1/2 min-h-[360px] lg:min-h-0">
           <Image
             src="/serralheiro2.jpg"
             alt="Trabalhador serralheiro"
-            width={600}
-            height={600}
-            className="w-full h-auto object-cover rounded-md border-2 border-red-500"
+            fill
             priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover rounded-md border-2 border-red-500"
           />
         </div>
 
-        <div className="w-full lg:w-1/2 max-w-xl">
+        <div className="w-full lg:w-1/2 max-w-xl flex flex-col justify-center">
           <p className="font-semibold text-sm mb-1">⚡ ENTRE EM CONTATO</p>
           <h2 className="text-2xl font-bold mb-6 text-red-500">
             Solicite um Orçamento
