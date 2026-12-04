@@ -70,7 +70,11 @@ function ContatoComponent() {
   //     setEmail("");
   //     setMensagem("");
   //     setInteresse(""); // Limpa o interesse após o envio
-  //     setStatus("Abra o WhatsApp para concluir o envio!");
+  //     setStatus(
+      solicitacaoSalva
+        ? "Solicitação registrada! Abra o WhatsApp para concluir o envio."
+        : "O WhatsApp foi aberto, mas não conseguimos registrar sua solicitação. Tente novamente mais tarde."
+    );
   //   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -158,8 +162,10 @@ function ContatoComponent() {
 
     setStatus("Redirecionando para o WhatsApp...");
 
+    let solicitacaoSalva = false;
+
     try {
-      await fetch("/api/contato", {
+      const response = await fetch("/api/contato", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -172,11 +178,14 @@ function ContatoComponent() {
           interesse,
         }),
       });
+
+      solicitacaoSalva = response.ok;
+
+      if (!response.ok) {
+        console.error("Não foi possível registrar a solicitação.");
+      }
     } catch (err) {
-      console.error(
-        "Falha ao salvar o contato, mas continuando para o WhatsApp:",
-        err
-      );
+      console.error("Falha ao salvar a solicitação:", err);
     }
 
     const telefoneDestino = "5511954693683";
