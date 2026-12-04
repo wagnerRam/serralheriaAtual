@@ -27,43 +27,43 @@ export function Hero() {
                 <div className="relative">
                     <Image 
                     src={slide1}
-                    alt="Slide 1"
+                    alt="Projeto de serralheria — portões e estruturas metálicas"
                     width={1920}
                     height={1180}
                     style={{ width: '100%', height: 'auto' }}
                     />
                     <div className="absolute top-135 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <button className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
+                        <a href="#contato" className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
                         Solicite um Orçamento
-                        </button>
+                        </a>
                     </div>
                 </div>
                 <div className="relative">
                     <Image 
                     src={slide2}
-                    alt="Slide 2"
+                    alt="Serviços de serralheria e fabricação em metal"
                     width={1920}
                     height={1080}
                     style={{ width: '100%', height: 'auto' }}
                     />
                     <div className="absolute top-135 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <button className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
+                        <a href="#contato" className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
                         Solicite um Orçamento
-                        </button>
+                        </a>
                     </div>
                 </div>
                 <div className="relative">
                     <Image 
                     src={slide3}
-                    alt="Slide 3"
+                    alt="Soluções em estruturas metálicas sob medida"
                     width={1920}
                     height={1080}
                     style={{ width: '100%', height: 'auto' }}
                     />
                     <div className="absolute top-135 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                        <button className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
+                        <a href="#contato" className="px-6 py-3 text-white border border-white rounded hover:bg-white hover:text-black transition">
                         Solicite um Orçamento
-                        </button>
+                        </a>
                     </div>
                 </div>
             </Slider>
